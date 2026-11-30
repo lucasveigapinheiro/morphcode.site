@@ -328,7 +328,7 @@ export default function Gerador() {
               ? ["g-nome", "Informe seu nome."]
               : digitos.length !== 11 || digitos[2] !== "9"
                 ? ["g-whats", "Informe o WhatsApp com DDD, 11 dígitos."]
-                : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
+                : email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
                   ? ["g-email", "Informe um e-mail válido."]
                   : null;
     if (invalido) {
@@ -417,8 +417,8 @@ export default function Gerador() {
             </h1>
 
             <p data-hero="item" className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--w-body)] sm:text-lg lg:mx-auto">
-              Pare de perder a tarde copiando número do Google Maps. Escolha o nicho e a cidade e baixe um Excel montado na hora com WhatsApp, nota,
-              prioridade e funil. <strong className="font-semibold text-[var(--w-ink)]">Vende sites? Filtramos só quem não tem site.</strong>
+              Vende site, tráfego pago, social media ou sistema para negócio local? Escolha o nicho e a cidade e baixe na hora um Excel com WhatsApp,
+              nota, prioridade e funil. <strong className="font-semibold text-[var(--w-ink)]">Se você vende site, filtramos só quem ainda não tem.</strong>
             </p>
 
             {/* Destaque de Oferta Black Friday */}
@@ -767,7 +767,7 @@ export default function Gerador() {
                         </div>
                         <div>
                           <label htmlFor="g-email" className={labelBase}>
-                            E-mail
+                            E-mail <span className="font-normal text-[var(--w-mute)]">(opcional)</span>
                           </label>
                           <input
                             id="g-email"

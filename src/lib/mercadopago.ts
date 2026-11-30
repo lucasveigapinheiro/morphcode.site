@@ -43,7 +43,7 @@ export async function criarCheckout(pedido: Pedido, baseUrl: string): Promise<st
           unit_price: PRECO_REAIS,
         },
       ],
-      payer: { name: pedido.nome, email: pedido.email },
+      payer: { name: pedido.nome, ...(pedido.email ? { email: pedido.email } : {}) },
       external_reference: pedido.id,
       statement_descriptor: "MORPHCODE",
       back_urls: { success: volta, pending: volta, failure: volta },

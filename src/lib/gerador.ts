@@ -1,7 +1,8 @@
 // Gerador de planilha de leads: tipos, nichos e validação, compartilhados entre o formulário e as rotas.
 
+// Promoção de Black Friday encerrada em 30/11/2026. Os ramos "ativa" continuam no código para reaproveitar em outra campanha.
 export const PROMO_BLACK_FRIDAY = {
-  ativa: true,
+  ativa: false,
   rotulo: "Black Friday",
   precoOriginalReais: 45.99,
   precoOriginalTexto: "45,99",
@@ -11,10 +12,8 @@ export const PROMO_BLACK_FRIDAY = {
   descontoPercentual: Math.round(((45.99 - 25.99) / 45.99) * 100),
 } as const;
 
-export const PRECO_REAIS = PROMO_BLACK_FRIDAY.ativa
-  ? PROMO_BLACK_FRIDAY.precoPromoReais
-  : PROMO_BLACK_FRIDAY.precoOriginalReais;
-export const PRECO_TEXTO = PRECO_REAIS.toFixed(2).replace(".", ","); // 25,99 na Black Friday (45,99 normal)
+export const PRECO_REAIS = 14.99;
+export const PRECO_TEXTO = PRECO_REAIS.toFixed(2).replace(".", ","); // 14,99
 export const TOTAL_LEADS = 50;
 export const MSG_FORA_DO_AR = "Estamos fora do ar por alguns minutos. Tente de novo daqui a pouco.";
 export const msgFilaCheia = (minutos: number) =>
@@ -52,7 +51,8 @@ export type Pedido = {
   semSite?: boolean;
   nome: string;
   whatsapp: string;
-  email: string;
+  /** Opcional: a entrega é na página e pelo WhatsApp. */
+  email?: string;
   /** Mensagem de abordagem opcional; aceita {nome}, {nota}, {avaliacoes} e {regiao}. */
   mensagem?: string;
   status: Status;
@@ -102,10 +102,10 @@ export function validarEntrada(bruto: unknown): { ok: true; dados: EntradaPedido
   if (nome.length < 2) return { ok: false, erro: "Informe seu nome." };
   const ddd = whatsapp.startsWith("55") ? whatsapp.slice(2) : whatsapp;
   if (ddd.length !== 11 || ddd[2] !== "9") return { ok: false, erro: "Informe o WhatsApp com DDD, 11 dígitos." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, erro: "Informe um e-mail válido." };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, erro: "Informe um e-mail válido." };
   const semSite = VENDE_SITE.test(servico);
   return {
     ok: true,
-    dados: { nicho, regiao, cidade, ...(bairro ? { bairro } : {}), servico, semSite, nome, whatsapp: "55" + ddd, email, ...(mensagem ? { mensagem } : {}) },
+    dados: { nicho, regiao, cidade, ...(bairro ? { bairro } : {}), servico, semSite, nome, whatsapp: "55" + ddd, ...(email ? { email } : {}), ...(mensagem ? { mensagem } : {}) },
   };
 }

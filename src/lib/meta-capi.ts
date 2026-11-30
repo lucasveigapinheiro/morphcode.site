@@ -24,7 +24,7 @@ export async function enviarCompraMeta(pedido: Pedido): Promise<void> {
     action_source: "website",
     event_source_url: pedido.meta?.url ?? `${PRODUCTION_URL}/gerador`,
     user_data: {
-      em: [hash(pedido.email)],
+      ...(pedido.email ? { em: [hash(pedido.email)] } : {}),
       ph: [hash(pedido.whatsapp.replace(/\D/g, ""))],
       ...(primeiroNome ? { fn: [hash(primeiroNome)] } : {}),
       country: [hash("br")],
