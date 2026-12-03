@@ -53,6 +53,8 @@ const PIXEL_PRODUTO = {
   content_type: "product",
 };
 const PRECO_POR_LEAD = (PRECO_REAIS / TOTAL_LEADS).toFixed(2).replace(".", ",");
+// Retorno usado na copy: quantas planilhas um site de R$ 1.000 paga (40 a R$ 24,99).
+const PLANILHAS_POR_SITE = Math.floor(1000 / PRECO_REAIS);
 
 /** Resposta de /api/gerador/status. */
 type Estado = { online: boolean; aceita: boolean; fila: number; minPorPedido: number };
@@ -413,12 +415,13 @@ export default function Gerador() {
               data-hero="item"
               className="mt-5 font-[family-name:var(--f-display)] text-[clamp(2.3rem,5.4vw,4.5rem)] font-extrabold leading-[0.99] tracking-[-0.035em] text-[var(--w-ink)]"
             >
-              {TOTAL_LEADS} clientes locais prontos pro seu WhatsApp, em minutos.
+              Pare de esperar indicação: {TOTAL_LEADS} negócios sem site no seu WhatsApp, em minutos.
             </h1>
 
             <p data-hero="item" className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--w-body)] sm:text-lg lg:mx-auto">
-              Vende site, tráfego pago, social media ou sistema para negócio local? Escolha o nicho e a cidade e baixe na hora um Excel com WhatsApp,
-              nota, prioridade e funil. <strong className="font-semibold text-[var(--w-ink)]">Se você vende site, filtramos só quem ainda não tem.</strong>
+              <strong className="font-semibold text-[var(--w-ink)]">Vende site?</strong> Escolha o nicho e a cidade e baixe na hora um Excel só com
+              negócios que ainda não têm site, com WhatsApp, nota, prioridade e funil. Vende tráfego, social media ou sistema? A lista vem com os negócios
+              ativos da região.
             </p>
 
             {/* Destaque de Oferta Black Friday */}
@@ -477,6 +480,10 @@ export default function Gerador() {
               <span className="inline-flex items-center gap-1.5">
                 <LuCheck className="h-4 w-4 text-[var(--w-positive-deep)]" aria-hidden />
                 R$&nbsp;{PRECO_POR_LEAD} por lead (pagamento único)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <LuCheck className="h-4 w-4 text-[var(--w-positive-deep)]" aria-hidden />
+                1 site fechado de R$&nbsp;1.000 paga {PLANILHAS_POR_SITE} planilhas
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <LuCheck className="h-4 w-4 text-[var(--w-positive-deep)]" aria-hidden />
@@ -872,6 +879,10 @@ export default function Gerador() {
                           <LuLock className="h-3.5 w-3.5 shrink-0 text-[var(--w-positive-deep)]" aria-hidden />
                           Pagamento seguro pelo Mercado Pago · Pix ou cartão
                         </p>
+                        <p className="flex items-center justify-center gap-1.5 font-semibold text-[var(--w-ink)]">
+                          <LuShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--w-positive-deep)]" aria-hidden />
+                          Garantia: {TOTAL_LEADS} leads ou completamos grátis
+                        </p>
                         {previsaoNovo !== null && !avisoVenda && (
                           <p className="text-center font-[family-name:var(--f-mono)] text-[11px] text-[var(--w-mute)]">
                             Previsão de entrega: ~{previsaoNovo} min após confirmação
@@ -1043,7 +1054,7 @@ export default function Gerador() {
                     : `R$ ${PRECO_POR_LEAD} por contato`}
                 </span>
                 <p className="mt-5 font-[family-name:var(--f-display)] text-3xl font-extrabold leading-[1.08] tracking-tight text-[var(--w-primary)] sm:text-4xl">
-                  1 cliente fechado paga a planilha dezenas de vezes.
+                  1 site fechado de R$&nbsp;1.000 paga {PLANILHAS_POR_SITE} planilhas.
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-[var(--w-canvas-soft)]/80">
                   {PROMO_BLACK_FRIDAY.ativa ? (
@@ -1808,6 +1819,12 @@ function Acompanhamento({
           <BotaoBrilho type="button" onClick={onPagar} className="min-h-12 flex-1 px-6 text-sm">
             <span>Pagar agora · R$ {PRECO_TEXTO}</span>
           </BotaoBrilho>
+        )}
+        {a.status === "aguardando_pagamento" && a.pagamentoAtivo && (
+          <p className="flex w-full items-center gap-1.5 text-xs font-semibold text-[var(--w-ink)]">
+            <LuShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--w-positive-deep)]" aria-hidden />
+            Garantia: {TOTAL_LEADS} leads ou completamos grátis
+          </p>
         )}
         {a.status === "pronto" && (
           <BotaoBrilho href={`/api/gerador/arquivo/${a.id}`} className="min-h-12 flex-1 px-6 text-sm">

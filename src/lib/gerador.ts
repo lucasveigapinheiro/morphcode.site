@@ -12,8 +12,8 @@ export const PROMO_BLACK_FRIDAY = {
   descontoPercentual: Math.round(((45.99 - 25.99) / 45.99) * 100),
 } as const;
 
-export const PRECO_REAIS = 14.99;
-export const PRECO_TEXTO = PRECO_REAIS.toFixed(2).replace(".", ","); // 14,99
+export const PRECO_REAIS = 24.99;
+export const PRECO_TEXTO = PRECO_REAIS.toFixed(2).replace(".", ","); // 24,99
 export const TOTAL_LEADS = 50;
 export const MSG_FORA_DO_AR = "Estamos fora do ar por alguns minutos. Tente de novo daqui a pouco.";
 export const msgFilaCheia = (minutos: number) =>
