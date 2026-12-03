@@ -60,7 +60,7 @@ export type Pedido = {
   leads?: number;
   erro?: string;
   /** Sinais do navegador de quem fez o pedido, para a API de Conversões do Meta atribuir a compra ao anúncio. */
-  meta?: { fbp?: string; fbc?: string; ip?: string; ua?: string; url?: string };
+  meta?: { fbp?: string; fbc?: string; ttp?: string; ttclid?: string; ip?: string; ua?: string; url?: string };
 };
 
 export type EntradaPedido = Pick<Pedido, "nicho" | "regiao" | "cidade" | "bairro" | "servico" | "semSite" | "nome" | "whatsapp" | "email" | "mensagem">;

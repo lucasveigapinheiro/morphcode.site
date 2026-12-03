@@ -6,6 +6,7 @@ import Spotlight from "@/components/Spotlight";
 import ScrollProgress from "@/components/ScrollProgress";
 import ConversionTracking from "@/components/ConversionTracking";
 import MetaPixel from "@/components/MetaPixel";
+import TikTokPixel from "@/components/TikTokPixel";
 import { Analytics } from "@vercel/analytics/next";
 import { jsonLd, siteUrl } from "@/lib/site";
 import { PHONE } from "@/lib/whatsapp";
@@ -125,6 +126,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>{children}</MotionProvider>
         <ConversionTracking />
         <MetaPixel />
+        <TikTokPixel />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(empresa)} />
       </body>

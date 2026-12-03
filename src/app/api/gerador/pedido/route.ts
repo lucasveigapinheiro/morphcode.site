@@ -16,6 +16,8 @@ function sinaisMeta(request: Request, ip: string): Pedido["meta"] {
   return {
     fbp: cookie(cookies, "_fbp"),
     fbc: cookie(cookies, "_fbc"),
+    ttp: cookie(cookies, "_ttp"),
+    ttclid: cookie(cookies, "ttclid"),
     ip: ip === "?" ? undefined : ip,
     ua: request.headers.get("user-agent")?.slice(0, 300) ?? undefined,
     url: request.headers.get("referer")?.slice(0, 500) ?? undefined,

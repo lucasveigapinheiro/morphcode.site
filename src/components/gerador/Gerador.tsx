@@ -23,6 +23,7 @@ import {
 } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa6";
 import { trackMetaInitiateCheckout, trackMetaPurchase, trackMetaViewContent } from "@/components/MetaPixel";
+import { conteudoTikTok, trackTikTok } from "@/components/TikTokPixel";
 import {
   MAX_MENSAGEM,
   MSG_FORA_DO_AR,
@@ -52,6 +53,7 @@ const PIXEL_PRODUTO = {
   content_ids: "morph-leads",
   content_type: "product",
 };
+const TIKTOK_PRODUTO = conteudoTikTok(PRECO_REAIS, `Planilha com ${TOTAL_LEADS} leads`);
 const PRECO_POR_LEAD = (PRECO_REAIS / TOTAL_LEADS).toFixed(2).replace(".", ",");
 // Retorno usado na copy: quantas planilhas um site de R$ 1.000 paga (40 a R$ 24,99).
 const PLANILHAS_POR_SITE = Math.floor(1000 / PRECO_REAIS);
@@ -253,6 +255,7 @@ export default function Gerador() {
   // Meta Pixel: ViewContent
   useEffect(() => {
     trackMetaViewContent({ content_name: "gerador", pagina: "/gerador" });
+    trackTikTok("ViewContent", TIKTOK_PRODUTO);
   }, []);
 
   // Meta Pixel: Purchase deduplicado por pedido
@@ -263,6 +266,7 @@ export default function Gerador() {
       localStorage.setItem(chaveCompra(andamento.id), "1");
     } catch {}
     trackMetaPurchase({ ...PIXEL_PRODUTO, num_items: 1 }, `compra-${andamento.id}`);
+    trackTikTok("CompletePayment", TIKTOK_PRODUTO, `compra-${andamento.id}`);
   }, [andamento]);
 
   // Acompanha status até finalizar
@@ -386,6 +390,7 @@ export default function Gerador() {
       const d = await r.json();
       if (!r.ok || !d.url) throw new Error(d.erro ?? "Não foi possível abrir o pagamento.");
       trackMetaInitiateCheckout({ ...PIXEL_PRODUTO, num_items: 1 }, `checkout-${id}`);
+      trackTikTok("InitiateCheckout", TIKTOK_PRODUTO, `checkout-${id}`);
       window.location.assign(d.url);
     } catch (err) {
       setErro(err instanceof Error ? err.message : "Não foi possível abrir o pagamento.");
