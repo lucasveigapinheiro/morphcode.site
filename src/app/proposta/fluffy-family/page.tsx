@@ -45,6 +45,8 @@ type Plano = {
   id: string;
   nome: string;
   preco: string;
+  /** Preço antigo, mostrado riscado ao lado do atual. */
+  de?: string;
   periodo: string;
   extra?: string;
   resumo: string;
@@ -58,7 +60,8 @@ const planos: Plano[] = [
   {
     id: "compra",
     nome: "Compra",
-    preco: "R$ 750",
+    preco: "R$ 500",
+    de: "R$ 750",
     periodo: "à vista, uma vez só",
     resumo: "O site é todo seu. Sem mensalidade nenhuma.",
     ideal: "Para quem já tem alguém de confiança para hospedar e cuidar do site.",
@@ -92,7 +95,8 @@ const planos: Plano[] = [
   {
     id: "entrada",
     nome: "Entrada + manutenção",
-    preco: "R$ 500",
+    preco: "R$ 350",
+    de: "R$ 500",
     periodo: "uma vez",
     extra: "+ R$ 25 por mês",
     resumo: "Paga a maior parte de uma vez e a mensalidade fica baixa.",
@@ -109,9 +113,9 @@ const planos: Plano[] = [
 
 // Quanto cada plano custa no total, para comparar com honestidade.
 const totais = [
-  { nome: "Compra", m12: 750, m24: 750 },
+  { nome: "Compra", m12: 500, m24: 500 },
   { nome: "Mensal", m12: 70 * 12, m24: 70 * 24 },
-  { nome: "Entrada + manutenção", m12: 500 + 25 * 12, m24: 500 + 25 * 24 },
+  { nome: "Entrada + manutenção", m12: 350 + 25 * 12, m24: 350 + 25 * 24 },
 ];
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
@@ -277,6 +281,13 @@ export default function PropostaFluffy() {
                   <p className="mt-1.5 text-sm text-muted">{plano.resumo}</p>
 
                   <div className="mt-6">
+                    {plano.de && (
+                      <p className="mb-1 text-lg text-muted">
+                        <span className="sr-only">De </span>
+                        <s className="decoration-red-400/80 decoration-2">{plano.de}</s>
+                        <span className="sr-only"> por</span>
+                      </p>
+                    )}
                     <p className="flex items-baseline gap-2">
                       <span className={`font-[var(--font-display)] font-semibold tracking-tight ${plano.destaque ? "text-6xl" : "text-5xl"}`}>{plano.preco}</span>
                       <span className="text-sm text-muted">{plano.periodo}</span>
@@ -312,7 +323,7 @@ export default function PropostaFluffy() {
               <ul className="mt-8 grid gap-5">
                 {[
                   ["Custa o mesmo que um banho por mês.", "Se o site trouxer um cliente novo por mês, ele já se pagou."],
-                  ["Zero investimento para começar.", "O site entra no ar sem tirar R$ 500 ou R$ 750 do caixa da loja."],
+                  ["Zero investimento para começar.", "O site entra no ar sem tirar R$ 350 ou R$ 500 do caixa da loja."],
                   ["O site nunca fica desatualizado.", "Mudou o preço, o horário ou tem promoção nova? Me manda no WhatsApp e eu troco."],
                   ["Sem fidelidade depois de 3 meses.", "Se não fizer sentido, vocês param. Sem multa."],
                 ].map(([t, d]) => (
@@ -351,7 +362,7 @@ export default function PropostaFluffy() {
                   </tbody>
                 </table>
                 <p className="mt-5 text-sm text-muted">
-                  Sendo transparente: se vocês pretendem ficar mais de um ano sem mudar nada no site, a Compra sai mais barata. O Mensal vale pela tranquilidade de não pagar nada agora e ter o site sempre em dia.
+                  Sendo transparente: a partir do 8º mês a Compra sai mais barata, se vocês não pretendem mudar nada no site. O Mensal vale pela tranquilidade de não pagar nada agora e ter o site sempre em dia.
                 </p>
               </div>
             </Reveal>
