@@ -20,16 +20,16 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "radial-gradient(circle at 85% 10%, rgba(212,169,74,0.35) 0%, #0a0a0a 55%)",
-          backgroundColor: "#0a0a0a",
-          color: "#f5f4f0",
+          background: "radial-gradient(circle at 85% 10%, rgba(129,240,2,0.35) 0%, #050d26 55%)",
+          backgroundColor: "#050d26",
+          color: "#ffffff",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoSrc} width={96} height={96} style={{ borderRadius: 999 }} alt="" />
           <div style={{ display: "flex", gap: 14, fontSize: 44, letterSpacing: 2 }}>
-            MORPH<span style={{ color: "#d4a94a" }}>CODE</span>
+            MORPH<span style={{ color: "#81f002" }}>CODE</span>
           </div>
         </div>
 
@@ -37,12 +37,12 @@ export default async function Image() {
           <div style={{ display: "flex", fontSize: 68, lineHeight: 1.1, maxWidth: 980 }}>
             Sites e sistemas sob medida para o seu negócio
           </div>
-          <div style={{ display: "flex", fontSize: 30, color: "#a3a09c" }}>
+          <div style={{ display: "flex", fontSize: 30, color: "#9fb0d9" }}>
             Design e desenvolvimento com alta performance.
           </div>
         </div>
 
-        <div style={{ display: "flex", height: 6, width: 160, background: "#d4a94a", borderRadius: 999 }} />
+        <div style={{ display: "flex", height: 6, width: 160, background: "#81f002", borderRadius: 999 }} />
       </div>
     ),
     { ...size }

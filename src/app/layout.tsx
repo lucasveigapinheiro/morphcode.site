@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Instrument_Sans, Schibsted_Grotesk, JetBrains_Mono, Unbounded, Doto } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
-import Spotlight from "@/components/Spotlight";
-import ScrollProgress from "@/components/ScrollProgress";
 import ConversionTracking from "@/components/ConversionTracking";
 import MetaPixel from "@/components/MetaPixel";
 import TikTokPixel from "@/components/TikTokPixel";
@@ -11,14 +9,27 @@ import { Analytics } from "@vercel/analytics/next";
 import { jsonLd, siteUrl } from "@/lib/site";
 import { PHONE } from "@/lib/whatsapp";
 
-const inter = Inter({
+const sans = Instrument_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const display = Space_Grotesk({
+const display = Schibsted_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
+});
+
+// Y2K / cibercore: letra larga cromada no hero e matriz de pontos (visor LCD) nos rótulos
+const y2k = Unbounded({
+  variable: "--font-y2k",
+  subsets: ["latin"],
+  weight: ["500", "800"],
+});
+
+const lcd = Doto({
+  variable: "--font-lcd",
+  subsets: ["latin"],
+  weight: ["600", "800"],
 });
 
 const mono = JetBrains_Mono({
@@ -79,8 +90,8 @@ const empresa = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -103,26 +114,21 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     type: "website",
   },
-  icons: {
-    icon: "/logo.jpeg",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${inter.variable} ${display.variable} ${mono.variable} h-full antialiased`}
+      className={`${sans.variable} ${display.variable} ${mono.variable} ${y2k.variable} ${lcd.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <a
           href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-lima focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-tinta"
         >
           Ir para o conteúdo
         </a>
-        <ScrollProgress />
-        <Spotlight />
         <MotionProvider>{children}</MotionProvider>
         <ConversionTracking />
         <MetaPixel />

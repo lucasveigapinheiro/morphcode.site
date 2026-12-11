@@ -80,8 +80,8 @@ export default function BotaoBrilho({
 
   const base =
     variante === "primario"
-      ? "ml-btn-glow bg-[var(--w-primary)] text-[var(--w-ink)] shadow-[0_12px_28px_-10px_rgba(159,232,112,0.7)] hover:bg-[var(--w-primary-hover)] hover:shadow-[0_18px_38px_-10px_rgba(159,232,112,0.9)]"
-      : "ml-btn-glow-dark bg-[var(--w-ink)] text-white shadow-[0_12px_28px_-12px_rgba(14,15,12,0.45)] hover:bg-[var(--w-ink-deep)]";
+      ? "ml-btn-glow bg-[var(--w-primary)] text-[var(--w-ink)] shadow-[0_12px_28px_-10px_rgba(129,240,2,0.7)] hover:bg-[var(--w-primary-hover)] hover:shadow-[0_18px_38px_-10px_rgba(129,240,2,0.9)]"
+      : "ml-btn-glow-dark bg-[var(--w-ink)] text-white shadow-[0_12px_28px_-12px_rgba(5,13,38,0.45)] hover:bg-[var(--w-ink-deep)]";
 
   const classes = `relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-bold transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 ${base} ${className}`;
 

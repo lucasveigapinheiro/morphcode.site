@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 import Reveal from "../Reveal";
+import { Rotulo, fundoCromo } from "../y2k";
 import Magnetic from "../Magnetic";
 import { PRECO_TEXTO, PROMO_BLACK_FRIDAY, TOTAL_LEADS } from "@/lib/gerador";
 
@@ -24,7 +25,7 @@ const LINHAS: [string, string, number][] = [
 // A planilha aparece clara sobre o fundo escuro: é o mesmo visual da página /gerador.
 export default function GeradorDestaque() {
   return (
-    <section id="gerador-leads" className="section-border relative overflow-hidden py-24 md:py-32">
+    <section id="gerador-leads" className={`relative overflow-hidden ${fundoCromo} py-24 md:py-32`}>
       <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-14 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <Reveal delay={0.1} className="order-2 lg:order-1">
           <div className="overflow-hidden rounded-xl border border-[#111412] bg-white text-[#111412] shadow-[8px_8px_0_0_#D8F24A]">
@@ -42,7 +43,7 @@ export default function GeradorDestaque() {
                 <thead>
                   <tr>
                     {COLUNAS.map((c) => (
-                      <th key={c} scope="col" className="border-l border-white/20 bg-[#107C41] px-4 py-2.5 font-semibold text-white first:border-l-0">
+                      <th key={c} scope="col" className="border-l border-border bg-[#107C41] px-4 py-2.5 font-semibold text-white first:border-l-0">
                         {c}
                       </th>
                     ))}
@@ -80,7 +81,7 @@ export default function GeradorDestaque() {
                 <span className="inline-flex items-center gap-2 rounded-md bg-[#D8F24A] px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111412] shadow-[0_0_24px_rgba(216,242,74,0.3)]">
                   {PROMO_BLACK_FRIDAY.rotulo} · {PROMO_BLACK_FRIDAY.descontoPercentual}% OFF
                 </span>
-                <span className="inline-flex items-center rounded-md border border-[#D8F24A]/35 bg-[#D8F24A]/10 px-2.5 py-1 font-mono text-xs font-semibold text-[#D8F24A]">
+                <span className="inline-flex items-center rounded-md border border-[#D8F24A]/35 bg-[#D8F24A]/10 px-2.5 py-1 font-mono text-xs font-semibold text-[#4a5a00]">
                   Economize R$&nbsp;{PROMO_BLACK_FRIDAY.economiaTexto}
                 </span>
               </>
@@ -90,8 +91,10 @@ export default function GeradorDestaque() {
               </p>
             )}
           </div>
-          <h2 className="font-[var(--font-display)] text-3xl leading-tight md:text-5xl">
-            Morph Leads: {TOTAL_LEADS} clientes do seu nicho, <span className="gold-gradient-text">numa planilha pronta.</span>
+          <Rotulo className="mb-4">/produtos/morph_leads</Rotulo>
+          <h2 className="font-y2k text-[1.9rem] font-extrabold uppercase leading-[1.02] sm:text-[2.6rem]">
+            <span className="cromado">Morph Leads: {TOTAL_LEADS} clientes do seu nicho, </span>
+            <span className="lima-gradient-text">numa planilha pronta.</span>
           </h2>
           <p className="mt-5 max-w-lg leading-relaxed text-muted">
             Você escolhe o nicho e a região, e a gente entrega a lista de negócios, com WhatsApp e funil de vendas. Serve para quem vende
@@ -115,7 +118,7 @@ export default function GeradorDestaque() {
                 R$&nbsp;{PROMO_BLACK_FRIDAY.precoOriginalTexto}
               </span>
             )}
-            <span className="font-[var(--font-display)] text-3xl font-bold tabular-nums text-[#D8F24A]">
+            <span className="font-[var(--font-display)] text-3xl font-bold tabular-nums text-foreground">
               R$&nbsp;{PRECO_TEXTO}
             </span>
             <span>por lista de {TOTAL_LEADS} leads, pagamento único</span>
@@ -125,7 +128,7 @@ export default function GeradorDestaque() {
             <Magnetic strength={0.25}>
               <Link
                 href="/gerador"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D8F24A] px-7 py-3.5 text-sm font-bold text-[#111412] transition-[background-color,box-shadow] hover:bg-[#e6ff63] hover:shadow-[0_0_30px_rgba(216,242,74,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8F24A] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="btn-y2k"
               >
                 {PROMO_BLACK_FRIDAY.ativa ? "Aproveitar Black Friday" : "Gerar minha planilha"}{" "}
                 <LuArrowRight className="h-4 w-4" aria-hidden />

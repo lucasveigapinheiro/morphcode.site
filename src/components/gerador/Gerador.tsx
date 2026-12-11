@@ -433,7 +433,7 @@ export default function Gerador() {
             {PROMO_BLACK_FRIDAY.ativa && (
               <div
                 data-hero="item"
-                className="mt-6 inline-flex w-full max-w-2xl flex-col items-start justify-between gap-3 rounded-[22px] border border-[var(--w-primary)]/40 bg-[var(--w-ink)] px-5 py-4 text-left text-white shadow-[0_22px_50px_-20px_rgba(14,15,12,0.55)] sm:flex-row sm:items-center sm:px-6"
+                className="mt-6 inline-flex w-full max-w-2xl flex-col items-start justify-between gap-3 rounded-[22px] border border-[var(--w-primary)]/40 bg-[var(--w-ink)] px-5 py-4 text-left text-white shadow-[0_22px_50px_-20px_rgba(5,13,38,0.55)] sm:flex-row sm:items-center sm:px-6"
               >
                 <div className="space-y-1">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--w-primary)] px-2.5 py-0.5 font-[family-name:var(--f-mono)] text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--w-ink)]">
@@ -853,7 +853,7 @@ export default function Gerador() {
                               </span>
                             </div>
                             {mensagem.trim() && (
-                              <div className="mt-3 rounded-xl rounded-tl-sm bg-[#DCF8C6] px-3 py-2 text-xs leading-relaxed text-[#163300]">
+                              <div className="mt-3 rounded-xl rounded-tl-sm bg-[#DCF8C6] px-3 py-2 text-xs leading-relaxed text-[#0047f7]">
                                 <span className="mb-0.5 block font-semibold">Prévia no WhatsApp:</span>
                                 <span className="whitespace-pre-line">{textoMensagem}</span>
                               </div>
@@ -904,7 +904,7 @@ export default function Gerador() {
             <aside className="space-y-4 lg:sticky lg:top-20">
               <div
                 className={`rounded-[24px] bg-[var(--w-ink)] p-6 text-white sm:p-7 ${
-                  PROMO_BLACK_FRIDAY.ativa ? "ring-1 ring-[var(--w-primary)]/45 shadow-[0_24px_60px_-24px_rgba(14,15,12,0.55)]" : ""
+                  PROMO_BLACK_FRIDAY.ativa ? "ring-1 ring-[var(--w-primary)]/45 shadow-[0_24px_60px_-24px_rgba(5,13,38,0.55)]" : ""
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -1224,7 +1224,7 @@ function PlanilhaVivaHero({
   return (
     <div data-hero="planilha" className="mt-10 lg:mt-12">
       {/* Versão Desktop completa: planilha ampla ocupando toda a hero */}
-      <div className="hidden overflow-hidden rounded-[24px] border border-[var(--w-ink)]/15 bg-white/95 shadow-[0_32px_80px_-28px_rgba(14,15,12,0.28)] backdrop-blur-md lg:block">
+      <div className="hidden overflow-hidden rounded-[24px] border border-[var(--w-ink)]/15 bg-white/95 shadow-[0_32px_80px_-28px_rgba(5,13,38,0.28)] backdrop-blur-md lg:block">
         {/* Topo da janela Excel */}
         <div className="flex items-center justify-between gap-4 border-b border-[var(--w-canvas-soft)] bg-[var(--w-canvas-soft)]/70 px-5 py-3">
           <div className="flex items-center gap-3">
@@ -1347,7 +1347,7 @@ function PlanilhaVivaHero({
       </div>
 
       {/* Versão Mobile enxuta e bonita: 3 linhas animadas sem poluição */}
-      <div className="overflow-hidden rounded-[22px] border border-[var(--w-ink)]/12 bg-white shadow-[0_18px_40px_-20px_rgba(14,15,12,0.2)] lg:hidden">
+      <div className="overflow-hidden rounded-[22px] border border-[var(--w-ink)]/12 bg-white shadow-[0_18px_40px_-20px_rgba(5,13,38,0.2)] lg:hidden">
         <div className="flex items-center justify-between gap-2 border-b border-[var(--w-canvas-soft)] bg-[var(--w-canvas-soft)]/70 px-4 py-2.5">
           <span className="flex items-center gap-2 font-[family-name:var(--f-mono)] text-[11px] font-semibold text-[var(--w-ink)]">
             <span className="grid h-5 w-5 place-items-center rounded bg-[var(--w-positive-deep)] text-[10px] font-bold text-white">X</span>

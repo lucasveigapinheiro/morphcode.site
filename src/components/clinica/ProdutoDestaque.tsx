@@ -4,9 +4,9 @@ import { useRef } from "react";
 import Link from "next/link";
 import { LuArrowRight, LuArrowUpRight, LuCheck, LuDownload } from "react-icons/lu";
 import Reveal from "../Reveal";
+import { GradeChao, Rotulo } from "../y2k";
 import Magnetic from "../Magnetic";
 import SlideCarousel from "./SlideCarousel";
-import GlassBubble from "./GlassBubble";
 import { APRESENTACAO_PDF, DEMO, PRODUTO } from "@/lib/clinica";
 
 const pontos = [
@@ -20,27 +20,14 @@ const pontos = [
 export default function ProdutoDestaque() {
   const root = useRef<HTMLElement>(null);
   return (
-    <section ref={root} id="produto" className="section-border relative overflow-hidden py-24 md:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-40 top-10 h-[520px] w-[520px] rounded-full opacity-30 blur-3xl"
-        style={{ background: "radial-gradient(circle, var(--eucalipto) 0%, transparent 70%)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full opacity-15 blur-3xl"
-        style={{ background: "radial-gradient(circle, var(--argila) 0%, transparent 70%)" }}
-      />
-
-      <GlassBubble rootRef={root} />
-
+    <section ref={root} id="produto" className="tema-eucalipto relative isolate overflow-hidden bg-background py-24 text-foreground md:py-32">
+      <div aria-hidden className="scanlines absolute inset-0 -z-10 opacity-25" />
+      <GradeChao className="h-1/2 opacity-70" cor="rgba(159,209,196,0.25)" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <Reveal>
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-eucalipto bg-eucalipto/30 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-nevoa">
-            Produto principal
-          </p>
-          <h2 className="font-[var(--font-display)] text-3xl leading-tight md:text-5xl">
-            <span className="clinic-gradient-text">{PRODUTO}</span>: gestão estética completa sem complicação.
+          <Rotulo className="text-nevoa!">/produtos/morph_clinica</Rotulo>
+          <h2 className="font-y2k mt-4 text-[1.9rem] font-extrabold uppercase leading-[1.02] sm:text-[2.6rem]">
+            <span className="clinic-gradient-text">{PRODUTO}</span><span className="cromado-claro">: gestão estética sem complicação.</span>
           </h2>
           <p className="mt-5 max-w-lg text-muted leading-relaxed">
             Feito para clínicas de estética: a paciente preenche a anamnese no celular, o estoque protege suas ampolas com a regra FEFO e o financeiro calcula o lucro líquido real com taxas de maquininha.
@@ -65,7 +52,7 @@ export default function ProdutoDestaque() {
             <Magnetic strength={0.25}>
               <Link
                 href="/clinicas"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-eucalipto px-7 py-3.5 text-sm font-medium text-white transition-[background-color,box-shadow] hover:bg-[#3b7165] hover:shadow-[0_0_30px_rgba(95,160,145,0.45)]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-nevoa px-7 py-3.5 text-sm font-semibold text-eucalipto-escuro transition-colors hover:bg-white"
               >
                 Conhecer o sistema completo <LuArrowRight className="h-4 w-4" aria-hidden />
               </Link>
@@ -73,7 +60,7 @@ export default function ProdutoDestaque() {
             <Magnetic strength={0.25}>
               <Link
                 href="/clinicas#planos"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-eucalipto px-7 py-3.5 text-sm font-medium text-nevoa transition-colors hover:border-nevoa hover:bg-eucalipto/20"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-nevoa/40 px-7 py-3.5 text-sm font-medium text-nevoa transition-colors hover:border-nevoa hover:bg-eucalipto/20"
               >
                 Ver planos
               </Link>

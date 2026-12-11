@@ -36,11 +36,11 @@ export default function Page() {
       className={`${display.variable} ${mono.variable} morph-leads-page min-h-screen font-sans antialiased`}
       style={
         {
-          "--w-primary": "#9FE870",
-          "--w-primary-hover": "#B6F18E",
-          "--w-primary-pale": "#E2F6D5",
-          "--w-ink": "#0E0F0C",
-          "--w-ink-deep": "#163300",
+          "--w-primary": "#81f002",
+          "--w-primary-hover": "#a4ff45",
+          "--w-primary-pale": "#e6edff",
+          "--w-ink": "#050d26",
+          "--w-ink-deep": "#0047f7",
           "--w-body": "#454745",
           "--w-mute": "#636661",
           "--w-canvas": "#FFFFFF",
@@ -60,8 +60,8 @@ export default function Page() {
     >
       <style>{`
         html { background: #E8EBE6; color-scheme: light; }
-        .morph-leads-page ::selection { background: #9FE870; color: #0E0F0C; }
-        .morph-leads-page :focus-visible { outline: 2px solid #163300; outline-offset: 2px; }
+        .morph-leads-page ::selection { background: #81f002; color: #050d26; }
+        .morph-leads-page :focus-visible { outline: 2px solid #0047f7; outline-offset: 2px; }
 
         /* Hover brilhante nos botões primários e escuros */
         .ml-btn-glow::before,
@@ -77,7 +77,7 @@ export default function Page() {
           background: radial-gradient(160px circle at var(--bx, 50%) var(--by, 50%), rgba(255, 255, 255, 0.72), transparent 65%);
         }
         .ml-btn-glow-dark::before {
-          background: radial-gradient(160px circle at var(--bx, 50%) var(--by, 50%), rgba(159, 232, 112, 0.35), transparent 65%);
+          background: radial-gradient(160px circle at var(--bx, 50%) var(--by, 50%), rgba(129, 240, 2, 0.35), transparent 65%);
         }
         .ml-btn-glow:hover::before,
         .ml-btn-glow-dark:hover::before {

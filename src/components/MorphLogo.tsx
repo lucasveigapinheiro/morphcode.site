@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -21,11 +21,16 @@ type Props = {
 
 /**
  * Logo da Morph Code redesenhado em SVG para poder animar cada parte.
- * Hover: o anel gira, os colchetes </> se abrem e o M recebe um pulso de luz.
+ * Hover: o anel gira, os colchetes </> se abrem, o M recebe um pulso de luz e o ponto de
+ * notificação (o pedido que chegou) pulsa.
  */
 export default function MorphLogo({ className = "", tilt = false, glow = true, label = "Morph Code", claro = false, onPress }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
+  // ids únicos: com dois logos na página (claro e escuro) os degradês não podem se misturar
+  const uid = useId().replace(/:/g, "");
+  const gLima = `ml-lima-${uid}`;
+  const gM = `ml-m-${uid}`;
 
   useGSAP(
     (_ctx, contextSafe) => {
@@ -39,10 +44,11 @@ export default function MorphLogo({ className = "", tilt = false, glow = true, l
       const lb = q(".ml-lb");
       const rb = q(".ml-rb");
       const slash = q(".ml-slash");
+      const dot = q(".ml-dot");
       const halo = el.querySelector(".ml-halo");
       const sheen = el.querySelector(".ml-sheen");
 
-      gsap.set([ring, m, lb, rb, slash], { transformBox: "fill-box", transformOrigin: "50% 50%" });
+      gsap.set([ring, m, lb, rb, slash, dot], { transformBox: "fill-box", transformOrigin: "50% 50%" });
 
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -55,6 +61,7 @@ export default function MorphLogo({ className = "", tilt = false, glow = true, l
           .from(lb, { opacity: 0, x: 40, duration: 0.8 }, 0.6)
           .from(rb, { opacity: 0, x: -40, duration: 0.8 }, 0.6)
           .from(slash, { opacity: 0, y: 20, duration: 0.7 }, 0.75)
+          .from(dot, { scale: 0, duration: 0.6, ease: "back.out(3)" }, 1.35)
           .add(() => {
             if (ring) gsap.set(ring, { clearProps: "strokeDasharray,strokeDashoffset" });
           });
@@ -68,7 +75,8 @@ export default function MorphLogo({ className = "", tilt = false, glow = true, l
           .to(lb, { x: -46, ease: "back.out(2)" }, 0)
           .to(rb, { x: 46, ease: "back.out(2)" }, 0)
           .to(slash, { rotation: 10, scaleY: 1.12 }, 0)
-          .to(m, { scale: 1.06 }, 0);
+          .to(m, { scale: 1.06 }, 0)
+          .to(dot, { scale: 1.3, ease: "back.out(3)" }, 0.1);
         if (halo) hover.to(halo, { opacity: 1, scale: 1.25 }, 0);
         if (sheen) hover.fromTo(sheen, { xPercent: -140 }, { xPercent: 140, duration: 1.1, ease: "power2.inOut" }, 0);
 
@@ -146,33 +154,35 @@ export default function MorphLogo({ className = "", tilt = false, glow = true, l
         <div
           aria-hidden
           className="ml-halo pointer-events-none absolute inset-[8%] -z-10 rounded-full opacity-60 blur-2xl"
-          style={{ background: "radial-gradient(circle, rgba(232,200,118,0.55) 0%, rgba(212,169,74,0.18) 45%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(205,255,173,0.55) 0%, rgba(129,240,2,0.18) 45%, transparent 70%)" }}
         />
       )}
       <svg ref={svg} viewBox="0 0 1254 1254" className="h-full w-full overflow-visible [transform-style:preserve-3d]" aria-hidden>
         <defs>
-          <linearGradient id="ml-gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f3d98f" />
-            <stop offset="0.55" stopColor="#d4a94a" />
-            <stop offset="1" stopColor="#a9792f" />
+          <linearGradient id={gLima} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={claro ? "#4fb800" : "#d6ffa3"} />
+            <stop offset="0.55" stopColor={claro ? "#1f8fd6" : "#81f002"} />
+            <stop offset="1" stopColor={claro ? "#0047f7" : "#4fb800"} />
           </linearGradient>
-          <linearGradient id="ml-white" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={claro ? "#1d211e" : "#ffffff"} />
-            <stop offset="1" stopColor={claro ? "#111412" : "#d9d6cf"} />
+          <linearGradient id={gM} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={claro ? "#0a1a52" : "#ffffff"} />
+            <stop offset="1" stopColor={claro ? "#050d26" : "#dfe5f3"} />
           </linearGradient>
         </defs>
         <path
           className="ml-ring"
           d="M1040 520 A430 430 0 1 0 945 885"
           fill="none"
-          stroke="url(#ml-gold)"
+          stroke={`url(#${gLima})`}
           strokeWidth="17"
           strokeLinecap="round"
         />
-        <polygon className="ml-m" fill="url(#ml-white)" points="394,384 625,612 856,384 856,812 805,853 805,507 625,686 445,507 445,664 394,702" />
-        <polygon className="ml-lb" fill="url(#ml-gold)" points="355,787 473,693 473,735 407,787 473,832 473,878" />
-        <polygon className="ml-rb" fill="url(#ml-gold)" points="1017,680 886,571 886,613 963,680 886,737 886,785" />
-        <polygon className="ml-slash" fill="url(#ml-gold)" points="637,738 665,738 612,878 584,878" />
+        <polygon className="ml-m" fill={`url(#${gM})`} points="394,384 625,612 856,384 856,812 805,853 805,507 625,686 445,507 445,664 394,702" />
+        <polygon className="ml-lb" fill={`url(#${gLima})`} points="355,787 473,693 473,735 407,787 473,832 473,878" />
+        <polygon className="ml-rb" fill={`url(#${gLima})`} points="1017,680 886,571 886,613 963,680 886,737 886,785" />
+        <polygon className="ml-slash" fill={`url(#${gLima})`} points="637,738 665,738 612,878 584,878" />
+        {/* Ponto de notificação: o pedido que chegou */}
+        <circle className="ml-dot" cx="1080" cy="368" r="58" fill="#81f002" stroke={claro ? "#ffffff" : "#050d26"} strokeWidth="22" />
       </svg>
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
         <div

@@ -9,19 +9,19 @@ import GeradorDestaque from "@/components/gerador/GeradorDestaque";
 import Contact from "@/components/Contact";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 
-// Ordem: promessa, Morph Clínica, prova (sites no ar), o que vem incluso, como funciona,
-// objeções e o pedido final.
+// Ordem: promessa, prova (sites no ar), o que vem incluso, como funciona, os produtos da casa,
+// objeções e o pedido final. Faixas claras (cromo) e escuras (terminal) se alternam.
 export default function Home() {
   return (
     <>
       <Header />
       <main id="conteudo" className="pb-20 md:pb-0">
         <Hero />
-        <ProdutoDestaque />
-        <GeradorDestaque />
         <Projects />
         <Services />
         <Process />
+        <GeradorDestaque />
+        <ProdutoDestaque />
         <Faq />
         <Contact />
       </main>

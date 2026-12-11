@@ -1,14 +1,24 @@
 @import "tailwindcss";
 
+/*
+ * Marca "pedido chegou": papel claro de fundo, tinta no texto, limão nos botões e floresta como
+ * cor de destaque em texto (o limão não tem contraste em fundo claro).
+ */
 :root {
-  --background: #0a0a0a;
-  --surface: #121212;
-  --surface-2: #17171a;
-  --foreground: #f5f4f0;
-  --muted: #a3a09c;
-  --gold: #d4a94a;
-  --gold-light: #e8c876;
-  --border: #2a2a2c;
+  --papel: #ffffff;
+  --tinta: #050d26;
+  --floresta: #0047f7;
+  --broto: #e6edff;
+
+  --background: var(--papel);
+  --surface: #ffffff;
+  --surface-2: #eef2fb;
+  --foreground: var(--tinta);
+  --muted: #4a5577;
+  --border: #d7deef;
+  --lima: #81f002;
+  --lima-claro: #a4ff45;
+  --destaque: var(--floresta);
 
   /* Morph Clínica: identidade do produto (a mesma do sistema) */
   --eucalipto: #2f5a52;
@@ -25,9 +35,14 @@
   --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-gold: var(--gold);
-  --color-gold-light: var(--gold-light);
+  --color-lima: var(--lima);
+  --color-lima-claro: var(--lima-claro);
+  --color-destaque: var(--destaque);
   --color-border: var(--border);
+  --color-floresta: var(--floresta);
+  --color-broto: var(--broto);
+  --color-papel: var(--papel);
+  --color-tinta: var(--tinta);
   --color-eucalipto: var(--eucalipto);
   --color-eucalipto-escuro: var(--eucalipto-escuro);
   --color-argila: var(--argila);
@@ -36,11 +51,53 @@
   --color-grafite: var(--grafite);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+}
+
+/* Blocos escuros: os mesmos nomes de token, outros valores. Usados em faixas da home e nas
+   páginas de proposta e oferta, que continuam no visual escuro. */
+.tema-escuro,
+.tema-floresta,
+.tema-eucalipto {
+  --background: #050d26;
+  --surface: #08133a;
+  --surface-2: #0c1a4a;
+  --foreground: #ffffff;
+  --muted: #9fb0d9;
+  --border: #1a2b63;
+  --lima: #81f002;
+  --lima-claro: #c4ff8a;
+  --destaque: #81f002;
+  color-scheme: dark;
+}
+
+.tema-floresta {
+  --background: var(--floresta);
+  --surface: #1a55ff;
+  --surface-2: #2a63ff;
+  --muted: #d3dfff;
+  --border: #3b70ff;
+}
+
+.tema-eucalipto {
+  --background: var(--eucalipto-escuro);
+  --surface: #24483f;
+  --surface-2: #2b5249;
+  --muted: #b5cbc4;
+  --border: #33594f;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
+  /* Keeps anchored sections clear of the fixed 64px header */
+  scroll-padding-top: 4.5rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -54,14 +111,25 @@ body {
   color: var(--foreground);
 }
 
-h1, h2 {
-  letter-spacing: -0.03em;
+h1,
+h2 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 h1 {
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 /* Toque: sem a espera do duplo toque para zoom nos links e botões */
@@ -71,123 +139,110 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--foreground);
   outline-offset: 3px;
 }
 
-.gold-gradient-text {
-  background: linear-gradient(90deg, var(--gold-light), var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+::selection {
+  background: var(--lima);
+  color: var(--tinta);
 }
 
 .section-border {
   border-bottom: 1px solid var(--border);
 }
 
-::selection {
-  background: var(--gold);
-  color: #0a0a0a;
+/* Destaque de texto: floresta no claro, degradê limão nos blocos escuros */
+.lima-gradient-text {
+  color: var(--destaque);
 }
 
+:is(.tema-escuro, .tema-floresta, .tema-eucalipto) .lima-gradient-text {
+  background: linear-gradient(90deg, var(--lima-claro), var(--lima));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-@keyframes float-slow {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
+/* Marcador do texto: um traço de limão por trás da palavra, como caneta marca-texto */
+.marca-texto {
+  background: linear-gradient(transparent 62%, var(--lima) 62%, var(--lima) 92%, transparent 92%);
+  padding-inline: 0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Botões: limão com tinta (principal) e contorno (secundário). Na camada components para que
+   utilitários como hidden e md:inline-flex continuem valendo. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
   }
-  50% {
-    transform: translate(-16px, 24px) scale(1.05);
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-lima {
+    background: var(--lima);
+    color: var(--tinta);
+  }
+
+  .btn-lima:hover {
+    background: var(--lima-claro);
+  }
+
+  .btn-contorno {
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .btn-contorno:hover {
+    border-color: var(--foreground);
   }
 }
 
-@keyframes float-slower {
-  0%, 100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(20px, -18px);
-  }
-}
-
-.animate-float-slow {
-  animation: float-slow 9s ease-in-out infinite;
-}
-
-.animate-float-slower {
-  animation: float-slower 13s ease-in-out infinite;
-}
-
-/* Fontes do produto Morph Clínica (carregadas por next/font em src/lib/fontes-clinica.ts) */
-.font-fraunces {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-optical-sizing: auto;
-}
-
-.font-manrope {
-  font-family: var(--font-manrope), system-ui, sans-serif;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-float-slow,
-  .animate-float-slower {
-    animation: none;
-  }
-}
-
-/* ---------- Futurismo: vidro, grade HUD e brilhos ---------- */
-
+/* Superfícies. No claro: papel branco com borda fina. No escuro: vidro discreto. */
 .glass,
-.glass-strong {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -24px rgba(0, 0, 0, 0.7);
-  transition: border-color 0.3s, background-color 0.3s, transform 0.3s, box-shadow 0.3s;
-}
-
-.glass-strong {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.015) 60%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 80px rgba(212, 169, 74, 0.06), 0 40px 90px -30px rgba(0, 0, 0, 0.8);
-}
-
-/* Cartões de vidro com holofote dourado que segue o cursor (posição vem do Spotlight.tsx) */
+.glass-strong,
 .glass-card {
   position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 1rem;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  transition: border-color 0.3s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s;
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 
-.glass-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 169, 74, 0.16), transparent 60%);
-  transition: opacity 0.3s;
+.glass-strong {
+  box-shadow: 0 30px 60px -40px rgba(0, 40, 140, 0.25);
+}
+
+.glass-card {
+  border-radius: 1rem;
+  transition: border-color 0.3s, transform 0.3s;
 }
 
 .glass-card:hover {
-  border-color: rgba(212, 169, 74, 0.45);
-  transform: translateY(-4px);
-  box-shadow: 0 30px 70px -30px rgba(212, 169, 74, 0.28);
+  border-color: #b9c3dd;
 }
 
-.glass-card:hover::before {
-  opacity: 1;
+:is(.tema-escuro, .tema-floresta, .tema-eucalipto) :is(.glass, .glass-strong, .glass-card) {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
 }
 
-/* Cantos de HUD: quatro colchetes finos nos cantos de um bloco */
+:is(.tema-escuro, .tema-floresta, .tema-eucalipto) .glass-card:hover {
+  border-color: rgba(129, 240, 2, 0.45);
+}
+
+/* Cantos de HUD (só nas páginas escuras de proposta) */
 .hud-frame {
   position: relative;
 }
@@ -199,9 +254,8 @@ button {
   width: 18px;
   height: 18px;
   pointer-events: none;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--lima);
   opacity: 0.7;
-  transition: opacity 0.3s, width 0.3s, height 0.3s;
 }
 
 .hud-frame::before {
@@ -218,21 +272,16 @@ button {
   border-top: 0;
 }
 
-.hud-frame:hover::before,
-.hud-frame:hover::after {
-  opacity: 1;
-  width: 28px;
-  height: 28px;
+/* Grade de pontos bem leve, com máscara para sumir nas bordas */
+.hud-grid {
+  background-image: radial-gradient(rgba(5, 13, 38, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 10%, transparent 75%);
 }
 
-/* Grade em perspectiva com máscara radial */
-.hud-grid {
-  background-image:
-    linear-gradient(rgba(212, 169, 74, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 169, 74, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, #000 20%, transparent 75%);
+:is(.tema-escuro, .tema-floresta, .tema-eucalipto) .hud-grid {
+  background-image: radial-gradient(rgba(129, 240, 2, 0.14) 1px, transparent 1px);
 }
 
 /* Brilho que atravessa o botão no hover */
@@ -254,23 +303,73 @@ button {
   transform: translateX(120%) skewX(-18deg);
 }
 
-/* Linha fina com brilho entre seções */
-.hairline-glow {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 169, 74, 0.55), transparent);
+/* Ponto de notificação: o "pedido chegou" do logo, repetido na página */
+.ponto-pedido {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--lima);
+  box-shadow: 0 0 0 3px var(--background);
+}
+
+.ponto-pedido::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lima);
+  animation: ping-pedido 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping-pedido {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Notificação do hero: entra uma vez, de baixo, depois que a página carrega */
+@keyframes chega {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.anima-chega {
+  animation: chega 0.7s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-card:hover {
-    transform: none;
+  .ponto-pedido::after,
+  .anima-chega {
+    animation: none;
   }
 
   .btn-shine::after {
     transition: none;
   }
+
+  .glass-card,
+  .btn {
+    transition: none;
+  }
 }
 
-/* Morph Clínica: texto em degradê verde-névoa e a bolha de vidro que segue o mouse */
+/* Fontes do produto Morph Clínica (carregadas por next/font em src/lib/fontes-clinica.ts) */
+.font-fraunces {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.font-manrope {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+/* Morph Clínica: texto em degradê verde-névoa */
 .clinic-gradient-text {
   background: linear-gradient(90deg, #eaf3f0, #9fd1c4 55%, #c98e73);
   -webkit-background-clip: text;
@@ -278,129 +377,240 @@ button {
   color: transparent;
 }
 
-.clinic-bubble {
-  display: none;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  background:
-    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.12) 22%, transparent 38%),
-    radial-gradient(circle at 70% 78%, rgba(159, 209, 196, 0.28) 0, transparent 45%),
-    rgba(213, 228, 223, 0.06);
-  -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.2);
-  backdrop-filter: blur(3px) saturate(180%) brightness(1.2);
+/* ============================================================================================
+   Y2K + cibercore (hero e projetos). Cromado, vidro brilhante, visor LCD verde, scanlines e uma
+   grade em perspectiva. Tudo em CSS: só transform e opacity são animados.
+   ============================================================================================ */
+
+.font-y2k {
+  font-family: var(--font-y2k), var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-lcd {
+  font-family: var(--font-lcd), var(--font-mono), ui-monospace, monospace;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Texto cromado: metal escuro com a linha do horizonte clara no meio, legível em fundo claro */
+.cromado {
+  background: linear-gradient(
+    180deg,
+    #050d26 0%,
+    #0a1a52 34%,
+    #5d78c9 47%,
+    #eef2ff 50%,
+    #0b2a8a 53%,
+    #050d26 78%,
+    #0d2366 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
+}
+
+/* Cromado claro, para fundo escuro */
+.cromado-claro {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe5f3 40%, #8a97ba 49%, #ffffff 52%, #b3c0e6 75%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Etiqueta de vidro limão em volta de uma palavra (o "WhatsApp" do título) */
+.pilula-lima {
+  display: inline-block;
+  padding: 0.02em 0.32em 0.06em;
+  border-radius: 999px;
+  color: var(--tinta);
+  background: linear-gradient(180deg, #e9ffcc 0%, #a8f74a 46%, #6fd400 54%, #b0f560 100%);
   box-shadow:
-    inset 0 0 22px rgba(255, 255, 255, 0.28),
-    inset -8px -10px 22px rgba(95, 160, 145, 0.3),
-    0 14px 34px rgba(0, 0, 0, 0.35);
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(40, 110, 0, 0.35),
+    0 10px 24px -10px rgba(40, 110, 0, 0.5);
 }
 
-.clinic-bubble-sm {
-  backdrop-filter: blur(2px) saturate(170%) brightness(1.15);
-  -webkit-backdrop-filter: blur(2px) saturate(170%) brightness(1.15);
+/* Botões Y2K: pílula de vidro com reflexo em cima */
+@layer components {
+  .btn-y2k,
+  .btn-cromo {
+    position: relative;
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    padding: 0.85rem 1.7rem;
+    font-family: var(--font-y2k), system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-y2k {
+    color: var(--tinta);
+    border: 1px solid #4fb800;
+    background: linear-gradient(180deg, #e9ffcc 0%, #a8f74a 45%, #6fd400 55%, #95f02a 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -4px 10px rgba(40, 110, 0, 0.3),
+      0 12px 28px -12px rgba(40, 110, 0, 0.6);
+  }
+
+  .btn-cromo {
+    color: var(--tinta);
+    border: 1px solid #aab4d0;
+    background: linear-gradient(180deg, #ffffff 0%, #e6ebf7 45%, #cbd4ec 55%, #f2f5fd 100%);
+    box-shadow:
+      inset 0 2px 0 #ffffff,
+      inset 0 -4px 10px rgba(5, 13, 38, 0.12),
+      0 12px 28px -14px rgba(5, 13, 38, 0.5);
+  }
+
+  .btn-y2k:hover,
+  .btn-cromo:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-y2k:active,
+  .btn-cromo:active {
+    transform: translateY(0) scale(0.98);
+  }
 }
 
-/* Celular: molduras mais minimalistas (sem cantos de HUD, sem vidro em volta, cantos menos redondos) */
-@media (max-width: 1023px) {
-  .hud-frame::before,
-  .hud-frame::after {
-    display: none;
-  }
+/* Visor LCD verde, como pager e celular dos anos 2000 */
+.visor-lcd {
+  color: #14280a;
+  background:
+    repeating-linear-gradient(0deg, rgba(20, 40, 10, 0.06) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #e3ffc4, #b9f36e);
+  box-shadow: inset 0 2px 6px rgba(20, 40, 10, 0.35);
+}
 
-  .glass-card {
-    border-radius: 0.75rem;
-    background: rgba(255, 255, 255, 0.025);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+/* Linhas de varredura de monitor CRT */
+.scanlines {
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
 
-  .glass-card:hover {
-    transform: none;
-  }
+/* Grade em perspectiva (o "chão" cibernético). A camada interna anda uma célula e repete. */
+.grade-chao {
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 420px;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+}
 
-  .glass-strong.rounded-3xl {
-    border-radius: 1rem;
+.grade-chao > i {
+  position: absolute;
+  inset: -100% -50% 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(68deg);
+}
+
+.grade-chao > i > b {
+  position: absolute;
+  inset: -56px 0 0;
+  background-image:
+    linear-gradient(var(--grade-cor, rgba(0, 71, 247, 0.26)) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade-cor, rgba(0, 71, 247, 0.26)) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grade-anda 2.4s linear infinite;
+}
+
+@keyframes grade-anda {
+  to {
+    transform: translateY(56px);
   }
 }
 
-/* Bolha de vidro só com mouse */
-@media (hover: hover) and (pointer: fine) {
-  .clinic-bubble {
-    display: block;
+/* Anel cromado girando devagar (o anel do logo) */
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-/* Desempenho no celular (meta: 60 fps): sem desfoque de fundo, sem sobreposição de ruído e
-   sem brilhos desfocados animados. O visual é o mesmo, só mais barato de pintar. */
-@media (max-width: 1023px), (hover: none) {
-  .glass,
-  .glass-strong,
-  .glass-card {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+.gira-lento {
+  animation: gira 40s linear infinite;
+}
+
+/* Brilho de estrela Y2K */
+@keyframes pisca {
+  0%,
+  100% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.4;
   }
+  50% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+}
 
+.estrela {
+  animation: pisca 3.2s ease-in-out infinite;
+}
 
-  .animate-float-slow,
-  .animate-float-slower {
+/* Cursor de terminal piscando */
+@keyframes cursor-pisca {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-terminal::after {
+  content: "_";
+  animation: cursor-pisca 1s steps(1) infinite;
+}
+
+/* Iridescente: o brilho de bolha de sabão dos anos 2000 */
+.iridescente {
+  background: conic-gradient(from 210deg, #c4ff8a, #a7e8ff, #e6c8ff, #fff3b8, #c4ff8a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grade-chao > i > b,
+  .gira-lento,
+  .estrela,
+  .cursor-terminal::after {
     animation: none;
   }
 
-  .blur-3xl {
-    filter: none !important;
+  .btn-y2k,
+  .btn-cromo {
+    transition: none;
   }
+}
 
-  .clinic-bubble {
-    display: none !important;
+/* Faixa de varredura que desce pela tela do monitor a cada troca de projeto */
+@keyframes varre {
+  from {
+    transform: translateY(-100%);
+    opacity: 1;
   }
+  to {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
 
-  /* O brilho do cursor não existe no toque */
-  .glass-card::before {
+.varredura {
+  pointer-events: none;
+  animation: varre 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .varredura {
     display: none;
   }
-}
-
-/* Projetos: painel e cartões em relevo suave (neumorfismo escuro). O cartão alterna entre
-   "afundado" e "erguido" trocando a opacidade de duas camadas de sombra, sem animar box-shadow. */
-.nm-panel {
-  background: linear-gradient(160deg, #171717, #0f0f0f 70%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow:
-    -16px -16px 44px rgba(255, 255, 255, 0.018),
-    30px 44px 100px -24px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-.nm-card {
-  position: relative;
-  border-radius: 1.25rem;
-  background: #161616;
-  border: 1px solid rgba(255, 255, 255, 0.045);
-}
-
-.nm-raised,
-.nm-pressed {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.nm-raised {
-  box-shadow:
-    -6px -6px 16px rgba(255, 255, 255, 0.025),
-    14px 18px 34px -6px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.nm-pressed {
-  opacity: 0;
-  box-shadow:
-    inset 8px 10px 20px rgba(0, 0, 0, 0.7),
-    inset -5px -5px 14px rgba(255, 255, 255, 0.03);
-}
-
-.nm-tab {
-  background: #1b1b1b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
 }

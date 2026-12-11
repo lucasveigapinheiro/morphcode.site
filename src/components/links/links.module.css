@@ -1,10 +1,10 @@
 /* Página do link da bio. Escura, e cada produto acende a sua cor e a sua prévia. */
 .pagina {
-  --fundo: #0b0b0d;
-  --superficie: #131316;
-  --linha: #26262b;
+  --fundo: #050d26;
+  --superficie: #08133a;
+  --linha: #1a2b63;
   --tinta: #f4f4f2;
-  --mudo: #8c8c94;
+  --mudo: #949d8c;
   position: relative;
   min-height: 100dvh;
   background: var(--fundo);
@@ -148,7 +148,7 @@
 .linhaTexto {
   font-size: 14px;
   line-height: 1.45;
-  color: #c9c9cf;
+  color: #cdd4c6;
 }
 .detalhe {
   font-family: var(--font-mono), monospace;
@@ -176,14 +176,14 @@
 .cartao[data-on="true"] .seta {
   background: var(--acento);
   border-color: var(--acento);
-  color: #0b0b0d;
+  color: #050d26;
 }
 
 .rodape {
   text-align: center;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  color: #55555c;
+  color: #59614f;
 }
 
 /* ---------- Morph Leads: planilha se montando ---------- */
@@ -194,7 +194,7 @@
   right: 14px;
   border-radius: 12px;
   background: #f6f4ef;
-  color: #111110;
+  color: #12140f;
   overflow: hidden;
   transform: rotate(-2deg) translateY(-6px);
   font-size: 10px;
@@ -204,7 +204,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 9px;
-  border-bottom: 1px solid #e3e0d8;
+  border-bottom: 1px solid #e6ecdf;
   font-family: var(--font-mono), monospace;
   font-size: 9px;
 }
@@ -249,10 +249,10 @@
 .barra {
   height: 6px;
   border-radius: 3px;
-  background: #d9d6ce;
+  background: #dfe5f3;
 }
 .regiao {
-  color: #6a6a66;
+  color: #6a7262;
   white-space: nowrap;
 }
 .wa {
@@ -379,7 +379,7 @@
   display: grid;
   place-items: start center;
   padding-top: 6px;
-  background: radial-gradient(60% 70% at 50% 30%, #d4a94a2e, transparent 70%);
+  background: radial-gradient(60% 70% at 50% 30%, #81f0022e, transparent 70%);
 }
 .logoGrande {
   width: 128px;
@@ -421,7 +421,7 @@
   background:
     radial-gradient(closest-side at 50% 30%, #d4f03c33, transparent),
     radial-gradient(closest-side at 50% 62%, #f3c64f26, transparent),
-    radial-gradient(closest-side at 50% 92%, #d4a94a26, transparent);
+    radial-gradient(closest-side at 50% 92%, #81f00226, transparent);
   height: 100%;
   inset: 0 -40%;
 }

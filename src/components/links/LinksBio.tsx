@@ -40,7 +40,7 @@ const PRODUTOS: {
     linha: "Sites e sistemas sob medida para o seu negócio aparecer e vender.",
     detalhe: "Criação de sites e sistemas web",
     href: `/?${UTM}`,
-    cor: "#D4A94A",
+    cor: "#81f002",
   },
 ];
 
@@ -133,7 +133,7 @@ export default function LinksBio() {
     () => false,
   );
 
-  const cor = PRODUTOS.find((p) => p.id === ativo)?.cor ?? "#2A2A30";
+  const cor = PRODUTOS.find((p) => p.id === ativo)?.cor ?? "#1a2b63";
 
   return (
     <main className={s.pagina} style={{ "--cor": cor } as CSSProperties} data-ativo={semHover ? "todos" : (ativo ?? "nenhum")}>

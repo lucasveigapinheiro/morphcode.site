@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LuArrowUpRight, LuCheck, LuChevronDown, LuClock } from "react-icons/lu";
 import Header from "./Header";
 import Reveal from "./Reveal";
+import { DegradesY2K, Estrela, GradeChao, fundoCromo } from "./y2k";
 import Contact from "./Contact";
 import WhatsAppFloat from "./WhatsAppFloat";
 import { projects } from "@/lib/projetos";
@@ -58,13 +59,15 @@ export default function PaginaServico({ s }: { s: Servico }) {
       <main id="conteudo" className="pb-20 md:pb-0">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(dados)} />
 
-        <section className="relative isolate overflow-hidden pt-32 pb-20 md:pt-40">
-          <div aria-hidden className="hud-grid absolute inset-0 -z-10" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-background to-transparent" />
+        <section className={`relative isolate overflow-hidden ${fundoCromo} pt-32 pb-20 md:pt-40`}>
+          <DegradesY2K />
+          <GradeChao className="h-1/2" />
+          <Estrela className="right-[10%] top-[26%] h-12 w-12" />
+          <Estrela className="right-[24%] top-[52%] h-6 w-6" style={{ animationDelay: "1.3s" }} />
 
           <div className="mx-auto max-w-6xl px-6">
-            <nav aria-label="Você está em" className="font-mono text-[11px] uppercase tracking-wider text-muted">
-              <Link href="/" className="hover:text-gold">
+            <nav aria-label="Você está em" className="font-lcd text-xs text-muted">
+              <Link href="/" className="hover:text-destaque">
                 Início
               </Link>
               <span aria-hidden className="mx-2 text-muted/50">
@@ -75,7 +78,7 @@ export default function PaginaServico({ s }: { s: Servico }) {
               </span>
             </nav>
 
-            <h1 className="mt-6 max-w-3xl font-[var(--font-display)] text-[2.2rem] font-semibold leading-[1.06] sm:text-5xl">{s.h1}</h1>
+            <h1 className="font-y2k cromado mt-6 max-w-4xl text-[1.9rem] font-extrabold uppercase leading-[1.02] sm:text-5xl lg:text-[3.4rem]">{s.h1}</h1>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">{s.intro}</p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
@@ -83,35 +86,36 @@ export default function PaginaServico({ s }: { s: Servico }) {
                 href={whatsappLink(s.mensagem)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shine inline-flex items-center justify-center rounded-lg bg-gold px-6 py-3.5 text-sm font-semibold text-background transition-[background-color,box-shadow] hover:bg-gold-light hover:shadow-[0_0_32px_rgba(212,169,74,0.45)]"
+                className="btn-y2k"
               >
                 Pedir orçamento no WhatsApp
               </a>
               <p className="flex items-center gap-2 text-[13px] text-muted">
-                <LuClock className="h-4 w-4 shrink-0 text-gold" aria-hidden />
+                <LuClock className="h-4 w-4 shrink-0 text-destaque" aria-hidden />
                 Prazo: {s.prazo.toLowerCase()}. Valor e prazo antes de fechar.
               </p>
             </div>
 
-            <p className="mt-12 max-w-xl border-t border-white/10 pt-5 text-sm text-foreground/85">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-muted/80">Para quem é · </span>
+            <p className="mt-12 max-w-xl border-t border-border pt-5 text-sm text-foreground/85">
+              <span className="font-lcd text-xs text-muted">Para quem é · </span>
               {s.paraQuem}
             </p>
           </div>
         </section>
 
-        <section className="section-border bg-surface/30 py-24">
+        <section className="tema-escuro relative isolate overflow-hidden bg-background py-24 text-foreground">
+          <div aria-hidden className="scanlines absolute inset-0 -z-10 opacity-30" />
           <div className="mx-auto max-w-6xl px-6">
             <Reveal>
-              <p className="mb-3 text-[13px] font-medium tracking-[0.02em] text-gold">O que vem incluso</p>
-              <h2 className="max-w-2xl font-[var(--font-display)] text-3xl md:text-4xl">{s.nome} com tudo o que precisa para trazer cliente</h2>
+              <p className="font-lcd cursor-terminal mb-3 text-sm text-destaque">&gt; /o_que_vem_incluso</p>
+              <h2 className="font-y2k cromado-claro max-w-3xl text-2xl font-extrabold uppercase leading-[1.05] md:text-4xl">{s.nome} com tudo o que precisa para trazer cliente</h2>
             </Reveal>
 
             <ul className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
               {s.incluso.map((item, i) => (
                 <li key={item.titulo}>
-                  <Reveal delay={i * 0.06} className="flex h-full gap-4 border-t border-white/10 pt-6">
-                    <LuCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden />
+                  <Reveal delay={i * 0.06} className="flex h-full gap-4 border-t border-border pt-6">
+                    <LuCheck className="mt-0.5 h-5 w-5 shrink-0 text-destaque" aria-hidden />
                     <div>
                       <h3 className="font-medium">{item.titulo}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.texto}</p>
@@ -127,8 +131,8 @@ export default function PaginaServico({ s }: { s: Servico }) {
           <section className="section-border py-24">
             <div className="mx-auto max-w-6xl px-6">
               <Reveal>
-                <p className="mb-3 text-[13px] font-medium tracking-[0.02em] text-gold">No ar</p>
-                <h2 className="max-w-2xl font-[var(--font-display)] text-3xl md:text-4xl">Abra e teste como se fosse um cliente</h2>
+                <p className="font-lcd cursor-terminal mb-3 text-sm text-destaque">&gt; /no_ar</p>
+                <h2 className="font-y2k cromado max-w-3xl text-2xl font-extrabold uppercase leading-[1.05] md:text-4xl">Abra e teste como se fosse um cliente</h2>
               </Reveal>
 
               <ul className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -151,7 +155,7 @@ export default function PaginaServico({ s }: { s: Servico }) {
                         href={p.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold"
+                        className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm text-foreground underline decoration-lima decoration-2 underline-offset-4 hover:text-destaque"
                       >
                         Abrir
                         <LuArrowUpRight className="h-4 w-4" aria-hidden />
@@ -165,7 +169,7 @@ export default function PaginaServico({ s }: { s: Servico }) {
               {s.slug === "sistemas-web" && (
                 <p className="mt-10 text-sm text-muted">
                   Tem clínica de estética?{" "}
-                  <Link href="/clinicas" className="text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold">
+                  <Link href="/clinicas" className="text-foreground underline decoration-lima decoration-2 underline-offset-4 hover:text-destaque">
                     Conheça o Morph Clínica, o sistema pronto para clínicas.
                   </Link>
                 </p>
@@ -177,13 +181,13 @@ export default function PaginaServico({ s }: { s: Servico }) {
         <section className="section-border py-24">
           <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <p className="mb-3 text-[13px] font-medium tracking-[0.02em] text-gold">Dúvidas frequentes</p>
-              <h2 className="font-[var(--font-display)] text-3xl md:text-4xl">Antes de pedir o orçamento</h2>
+              <p className="font-lcd cursor-terminal mb-3 text-sm text-destaque">&gt; /duvidas</p>
+              <h2 className="font-y2k cromado text-2xl font-extrabold uppercase leading-[1.05] md:text-4xl">Antes de pedir o orçamento</h2>
             </div>
-            <div className="border-t border-white/10">
+            <div className="border-t border-border">
               {s.faq.map((f) => (
-                <details key={f.q} className="group border-b border-white/10">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[15px] transition-colors hover:text-gold [&::-webkit-details-marker]:hidden">
+                <details key={f.q} className="group border-b border-border">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[15px] transition-colors hover:text-destaque [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <LuChevronDown className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
                   </summary>
@@ -196,17 +200,17 @@ export default function PaginaServico({ s }: { s: Servico }) {
 
         <nav aria-label="Outros serviços" className="section-border py-14">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 sm:flex-row sm:items-center sm:gap-8">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-muted/80">Outros serviços</p>
+            <p className="font-lcd text-xs text-muted">Outros serviços</p>
             <ul className="flex flex-wrap gap-x-8 gap-y-2">
               {outros.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/${o.slug}`} className="text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold">
+                  <Link href={`/${o.slug}`} className="text-foreground underline decoration-lima decoration-2 underline-offset-4 hover:text-destaque">
                     {o.nome}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/clinicas" className="text-foreground underline decoration-gold/50 underline-offset-4 hover:text-gold">
+                <Link href="/clinicas" className="text-foreground underline decoration-lima decoration-2 underline-offset-4 hover:text-destaque">
                   Sistema para clínicas de estética
                 </Link>
               </li>

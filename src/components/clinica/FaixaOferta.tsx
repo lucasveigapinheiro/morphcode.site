@@ -50,7 +50,7 @@ export function CabecalhoClinica({
     <header className="sticky top-0 z-40 h-16 border-b border-white/10 bg-[#0c221d]/95 backdrop-blur">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Voltar para o site da Morph Code">
-          <Image src="/logo.jpeg" alt="" width={30} height={30} className="rounded-full ring-1 ring-[#f3c64f]/50" />
+          <Image src="/logo.jpeg" alt="" width={30} height={30} className="rounded-full bg-white ring-1 ring-white/40" />
           <span className="font-fraunces text-base text-white">{produto}</span>
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-medium text-white/75 lg:flex">

@@ -47,8 +47,9 @@ export const projects: Project[] = [
     title: "Morph Clínica (Gestão para Clínicas)",
     category: "SaaS / Sistema sob medida",
     description: "Plataforma clínica completa: anamnese assinada no celular, controle de estoque com FEFO e validades, financeiro com taxas de maquininha e novo estilo caderno de bem-estar.",
-    href: "/clinicas",
-    image: "/projects/labessie.jpg",
+    // Link direto para o sistema de demonstração (login público), não para a página de vendas.
+    href: "https://morph-clinica-demo.vercel.app/pages/login.html",
+    image: "/projects/morph-clinica.jpg",
     techs: ["Next.js", "Node.js", "Turso LibSQL", "Tailwind CSS"],
   },
   {

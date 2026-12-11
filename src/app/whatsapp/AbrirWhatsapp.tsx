@@ -21,7 +21,7 @@ export default function AbrirWhatsapp({ href }: { href: string }) {
       <FaWhatsapp className="h-12 w-12 text-[#25d366]" aria-hidden />
       <h1 className="font-[var(--font-display)] text-2xl">Abrindo o WhatsApp…</h1>
       <p className="max-w-sm text-sm text-muted">Sua mensagem já vai pronta. Se a conversa não abrir sozinha, toque no botão.</p>
-      <a id="abrir-conversa" href={href} className="rounded-lg bg-gold px-6 py-3 text-sm font-medium text-background">
+      <a id="abrir-conversa" href={href} className="btn btn-lima">
         Abrir conversa
       </a>
     </main>
