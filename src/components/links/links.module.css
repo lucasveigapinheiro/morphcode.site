@@ -446,3 +446,8 @@
   margin-top: 40px;
   filter: drop-shadow(0 8px 10px rgba(5, 13, 38, 0.35));
 }
+
+/* "Code" de Morph Code sempre em azul (tom mais claro que o #0047f7 para ler bem no fundo escuro) */
+.cartao[data-produto="code"] .nome em {
+  color: #3b7bff;
+}

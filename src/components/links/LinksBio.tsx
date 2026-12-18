@@ -33,7 +33,7 @@ const PRODUTOS: {
     linha: "Sites e sistemas sob medida para o seu negócio aparecer e vender.",
     detalhe: "Criação de sites e sistemas web",
     href: `/?${UTM}`,
-    cor: "#81f002",
+    cor: "#3b7bff",
   },
   {
     id: "leads",
