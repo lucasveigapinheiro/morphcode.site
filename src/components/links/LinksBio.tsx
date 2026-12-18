@@ -23,7 +23,7 @@ const PRODUTOS: {
     id: "curso",
     nome: ["Morph", "Academy"],
     linha: "Aprenda Claude Code do zero ao avançado: aulas curtas, prática guiada e kit de skills.",
-    detalhe: "Curso online · a partir de R$ 197",
+    detalhe: "Curso online · a partir de R$ 97",
     href: `https://morph-academy.vercel.app/?${UTM}`,
     cor: "#d97757",
   },
