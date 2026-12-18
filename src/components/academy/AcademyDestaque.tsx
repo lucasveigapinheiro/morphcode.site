@@ -6,7 +6,7 @@ import Mascote from "../Mascote";
 import MorphLogo from "../MorphLogo";
 import { Rotulo } from "../y2k";
 
-const ACADEMY_URL = "https://morph-academy.vercel.app/?utm_source=morphcode&utm_medium=site&utm_campaign=home";
+const ACADEMY_URL = "https://morphcode.com.br/academy?utm_source=morphcode&utm_medium=site&utm_campaign=home";
 
 const pontos = [
   "10 módulos, do primeiro comando até automações rodando sozinhas",
