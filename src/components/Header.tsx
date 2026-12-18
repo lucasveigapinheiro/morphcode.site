@@ -10,6 +10,7 @@ const links = [
   { href: "/#servicos", label: "O que vem incluso" },
   { href: "/#como-funciona", label: "Como funciona" },
   { href: "/#produto", label: "Morph Clínica" },
+  { href: "/#academy", label: "Morph Academy" },
   { href: "/#duvidas", label: "Dúvidas" },
 ];
 
@@ -36,9 +37,9 @@ export default function Header() {
           <span className="font-y2k text-[15px] font-extrabold uppercase">Morph Code</span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-7 text-sm text-muted lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-4 text-sm text-muted lg:flex xl:gap-6">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="font-lcd py-1 text-[13px] transition-colors hover:text-destaque">
+            <a key={l.href} href={l.href} className="font-lcd whitespace-nowrap py-1 text-[12px] xl:text-[13px] transition-colors hover:text-destaque">
               {l.label}
             </a>
           ))}

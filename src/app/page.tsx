@@ -6,6 +6,7 @@ import Process from "@/components/Process";
 import Faq from "@/components/Faq";
 import ProdutoDestaque from "@/components/clinica/ProdutoDestaque";
 import GeradorDestaque from "@/components/gerador/GeradorDestaque";
+import AcademyDestaque from "@/components/academy/AcademyDestaque";
 import Contact from "@/components/Contact";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 
@@ -22,6 +23,7 @@ export default function Home() {
         <Process />
         <GeradorDestaque />
         <ProdutoDestaque />
+        <AcademyDestaque />
         <Faq />
         <Contact />
       </main>
