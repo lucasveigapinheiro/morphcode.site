@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
 import MorphLogo from "@/components/MorphLogo";
+import Mascote from "@/components/Mascote";
 import { PRECO_TEXTO, TOTAL_LEADS } from "@/lib/gerador";
 import s from "./links.module.css";
 
@@ -19,22 +20,6 @@ const PRODUTOS: {
   cor: string;
 }[] = [
   {
-    id: "leads",
-    nome: ["Morph", "Leads"],
-    linha: `${TOTAL_LEADS} clientes locais do seu nicho numa planilha, prontos pra chamar no WhatsApp.`,
-    detalhe: `R$ ${PRECO_TEXTO} · pagamento único`,
-    href: `/gerador?${UTM}`,
-    cor: "#D4F03C",
-  },
-  {
-    id: "clinica",
-    nome: ["Morph", "Clínica"],
-    linha: "Ficha assinada no celular da paciente, agenda, estoque e financeiro da sua clínica.",
-    detalhe: "Sistema para clínicas de estética",
-    href: `/clinicas?${UTM}`,
-    cor: "#F3C64F",
-  },
-  {
     id: "curso",
     nome: ["Morph", "Academy"],
     linha: "Aprenda Claude Code do zero ao avançado: aulas curtas, prática guiada e kit de skills.",
@@ -49,6 +34,22 @@ const PRODUTOS: {
     detalhe: "Criação de sites e sistemas web",
     href: `/?${UTM}`,
     cor: "#81f002",
+  },
+  {
+    id: "leads",
+    nome: ["Morph", "Leads"],
+    linha: `${TOTAL_LEADS} clientes locais do seu nicho numa planilha, prontos pra chamar no WhatsApp.`,
+    detalhe: `R$ ${PRECO_TEXTO} · pagamento único`,
+    href: `/gerador?${UTM}`,
+    cor: "#D4F03C",
+  },
+  {
+    id: "clinica",
+    nome: ["Morph", "Clínica"],
+    linha: "Ficha assinada no celular da paciente, agenda, estoque e financeiro da sua clínica.",
+    detalhe: "Sistema para clínicas de estética",
+    href: `/clinicas?${UTM}`,
+    cor: "#F3C64F",
   },
 ];
 
@@ -170,7 +171,13 @@ export default function LinksBio() {
               <div className={s.previa}>
                 {p.id === "leads" && <PreviaLeads />}
                 {p.id === "clinica" && <PreviaClinica />}
-                {(p.id === "code" || p.id === "curso") && (
+                {p.id === "curso" && (
+                  <div className={s.duoPrevia} aria-hidden="true">
+                    <MorphLogo key={vezes} glow className={s.duoLogo} label="" />
+                    <Mascote piscando className={s.duoBit} />
+                  </div>
+                )}
+                {p.id === "code" && (
                   <div className={s.logoPrevia} aria-hidden="true">
                     <MorphLogo key={vezes} glow className={s.logoGrande} label="" />
                   </div>

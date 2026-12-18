@@ -614,3 +614,8 @@ button {
     display: none;
   }
 }
+
+/* Olhos do Bit piscando (mascote do Morph Academy) */
+@keyframes piscar-olho { 0%, 92%, 100% { opacity: 1; } 95% { opacity: 0; } }
+.olho { animation: piscar-olho 4s infinite; }
+@media (prefers-reduced-motion: reduce) { .olho { animation: none; } }
