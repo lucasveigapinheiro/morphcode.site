@@ -6,7 +6,7 @@ import MorphLogo from "@/components/MorphLogo";
 import { PRECO_TEXTO, TOTAL_LEADS } from "@/lib/gerador";
 import s from "./links.module.css";
 
-type Id = "leads" | "clinica" | "code";
+type Id = "leads" | "clinica" | "code" | "curso";
 
 const UTM = "utm_source=instagram&utm_medium=bio";
 
@@ -33,6 +33,14 @@ const PRODUTOS: {
     detalhe: "Sistema para clínicas de estética",
     href: `/clinicas?${UTM}`,
     cor: "#F3C64F",
+  },
+  {
+    id: "curso",
+    nome: ["Morph", "Academy"],
+    linha: "Aprenda Claude Code do zero ao avançado: aulas curtas, prática guiada e kit de skills.",
+    detalhe: "Curso online · a partir de R$ 197",
+    href: `https://morph-academy.vercel.app/?${UTM}`,
+    cor: "#d97757",
   },
   {
     id: "code",
@@ -162,7 +170,7 @@ export default function LinksBio() {
               <div className={s.previa}>
                 {p.id === "leads" && <PreviaLeads />}
                 {p.id === "clinica" && <PreviaClinica />}
-                {p.id === "code" && (
+                {(p.id === "code" || p.id === "curso") && (
                   <div className={s.logoPrevia} aria-hidden="true">
                     <MorphLogo key={vezes} glow className={s.logoGrande} label="" />
                   </div>
